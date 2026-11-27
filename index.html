@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASKARETA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MENU SAMPING -->
+    <aside class="sidebar">
+        <h2>FASKARETA</h2>
+        <p>Administrasi Karate</p>
+
+        <nav>
+            <button onclick="showPage('beranda')">Beranda</button>
+            <button onclick="showPage('keuangan')">Keuangan</button>
+            <button onclick="showPage('inventaris')">Inventaris</button>
+        </nav>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+        <!-- BERANDA -->
+        <section id="beranda" class="page">
+
+            <h1>Beranda</h1>
+            <p>Selamat datang di FASKARETA – Administrasi Karate.</p>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Saldo Kas</h3>
+                    <p id="saldo-dashboard">Rp 0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Uang Masuk</h3>
+                    <p id="masuk-dashboard">Rp 0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Uang Keluar</h3>
+                    <p id="keluar-dashboard">Rp 0</p>
+                </div>
+
+            </div>
+
+            <h2>Aktivitas Terakhir</h2>
+            <div id="aktivitas-dashboard" class="data-list">
+                <p>Belum ada transaksi.</p>
+            </div>
+
+        </section>
+
+        <!-- KEUANGAN -->
+        <section id="keuangan" class="page hidden">
+
+            <h1>Keuangan</h1>
+            <p>Catat pemasukan dan pengeluaran dojo.</p>
+
+            <div class="card">
+                <h3>Tambah Transaksi</h3>
+
+                <form id="form-keuangan">
+
+                    <label>Jenis Transaksi</label>
+                    <select id="jenis">
+                        <option value="masuk">Uang Masuk</option>
+                        <option value="keluar">Uang Keluar</option>
+                    </select>
+
+                    <label>Jumlah Uang</label>
+                    <input type="number" id="jumlah"
+                        placeholder="Contoh: 50000" min="1" step="1" required>
+
+                    <label>Keterangan</label>
+                    <input type="text" id="keterangan"
+                        placeholder="Contoh: Pembelian air minum" required>
+
+                    <button type="submit">Simpan Transaksi</button>
+
+                </form>
+            </div>
+
+            <h2>Riwayat Transaksi</h2>
+            <div id="riwayat-transaksi" class="data-list">
+                <p>Belum ada transaksi.</p>
+            </div>
+
+        </section>
+
+        <!-- INVENTARIS -->
+        <section id="inventaris" class="page hidden">
+
+            <h1>Inventaris</h1>
+            <p>Data barang milik dojo.</p>
+
+            <div class="card">
+                <h3>Tambah Barang</h3>
+
+                <form id="form-inventaris">
+
+                    <label>Nama Barang</label>
+                    <input type="text" id="nama-barang"
+                        placeholder="Contoh: Hand Protector" required>
+
+                    <label>Jumlah Barang</label>
+                    <input type="number" id="jumlah-barang"
+                        placeholder="Contoh: 8" min="1" step="1" required>
+
+                    <label>Kondisi Barang</label>
+                    <select id="kondisi-barang">
+                        <option value="Baik">Baik</option>
+                        <option value="Rusak">Rusak</option>
+                        <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+                    </select>
+
+                    <button type="submit">Simpan Barang</button>
+
+                </form>
+            </div>
+
+            <h2>Daftar Barang</h2>
+            <div id="daftar-inventaris" class="data-list">
+                <p>Belum ada barang.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
